@@ -1,0 +1,184 @@
+PCIe Endpoint Specification - USB 3.2 Host Controller
+======================================================
+
+Vendor Information:
+- Vendor Name: Universal Connect Solutions Ltd.
+- Vendor ID: 0x1B73
+- Device ID: 0x1100
+- Subsystem Vendor ID: 0x1B73
+- Subsystem ID: 0x1101
+
+Endpoint Details:
+- Endpoint Name: UCS SuperSpeed USB 3.2 Gen2x2 Host Controller
+- Device Class: Serial Bus Controller (Class Code: 0Ch)
+- Subclass: USB Controller (03h)
+- Programming Interface: xHCI (30h)
+- Revision ID: 0x10
+
+PCIe Configuration:
+- Recommended PCIe Version: PCIe 3.0
+- Backward Compatibility: PCIe 2.1, PCIe 2.0
+- Lane Count: x4 (4 lanes)
+- Maximum Lane Width: x8 (for dual-controller variants)
+- Alternative Configurations: x2, x1 (reduced port count)
+- Link Speed: 8.0 GT/s (PCIe 3.0), 5.0 GT/s (PCIe 2.x)
+
+LTSSM (Link Training and Status State Machine) States:
+- Mandatory States:
+  * L0 - Active State (Full USB operation, all ports powered)
+  * L0s - Quick Standby (<2μs resume, port activity dependent)
+  * L1 - Light Sleep (<10μs resume, 50% power reduction)
+- Supported States:
+  * L2 - USB Selective Suspend (Port-specific power management)
+  * L3 - System Sleep (All ports suspended, wake-on-USB enabled)
+- USB-Specific: Per-port power management independent of PCIe states
+
+Device Power Management States:
+- D0 - Full Operation (12W with all ports active)
+- D1 - Reduced Power (8W, some ports suspended)
+- D2 - Low Power (4W, most ports suspended, wake events enabled)
+- D3hot - USB Suspend (2W, maintains wake capability)
+- D3cold - Complete Power Down (0W, requires full reinitialization)
+
+USB Performance Specifications:
+- USB Standards Supported:
+  * USB 3.2 Gen2x2 (20 Gbps)
+  * USB 3.2 Gen2 (10 Gbps)
+  * USB 3.2 Gen1 (5 Gbps)
+  * USB 2.0 (480 Mbps)
+  * USB 1.1 (12 Mbps full-speed, 1.5 Mbps low-speed)
+- Total Port Count: 8 USB 3.2 ports + 4 USB 2.0 ports
+- Simultaneous Device Support: Up to 127 devices per controller
+- Power Delivery: USB-C PD 3.0 (100W per port)
+
+Advanced USB Features:
+- xHCI (eXtensible Host Controller Interface) v1.2
+- USB-C Support: USB-C Alt Mode, DisplayPort, Thunderbolt 3 compatibility
+- Power Delivery: USB PD 3.0 negotiation and control
+- USB4 Ready: Tunneling protocol support
+- Device Authentication: USB Type-C Authentication
+- Error Recovery: Link-level and protocol-level error handling
+
+Link Training Configuration:
+- SuperSpeed Training: LFPS (Low Frequency Periodic Signaling)
+- Lane Bonding: USB 3.2 Gen2x2 dual-lane aggregation
+- Signal Integrity: Advanced equalization for 10m+ cable lengths
+- Compliance Testing: USB-IF compliance patterns
+- Hot-plug Detection: Real-time device insertion/removal
+- Cable Compensation: Automatic Rx equalization
+
+Host System Constraints:
+- Minimum PCIe Slot: x4 PCIe 3.0 (x2 for reduced port count)
+- System Memory: 256MB for xHCI data structures and buffers
+- Power Requirements: PCIe slot power sufficient (25W max)
+- Driver Support: xHCI-compliant drivers (Windows/Linux/macOS)
+- BIOS/UEFI: xHCI handoff support required
+- USB Legacy: SMI-based USB 1.1/2.0 compatibility mode
+
+USB Power Management:
+- Per-Port Power Control: Individual port power switching
+- Wake Events: Remote wake, connect/disconnect detection
+- Power Budgeting: Dynamic power allocation across ports
+- USB-C PD: Power role swap, voltage/current negotiation
+- Battery Charging: USB BC 1.2, Apple/Samsung fast charging
+- Efficiency: >85% power conversion efficiency
+
+xHCI Architecture:
+- Command Ring: 256-entry command queue
+- Event Ring: 4096-entry event notification
+- Transfer Rings: Per-endpoint transfer queues
+- Doorbell Array: Hardware notification mechanism
+- Capability Registers: Runtime configuration interface
+- Operational Registers: Host controller control interface
+
+Memory and DMA:
+- Addressing: Full 64-bit DMA addressing
+- Scatter-Gather: Native scatter-gather list support
+- Buffer Management: Automatic buffer allocation/deallocation
+- Memory Bandwidth: Up to 3.2 GB/s aggregate throughput
+- Cache Coherency: Hardware-enforced cache coherence
+- IOMMU Support: VT-d and AMD-Vi compatibility
+
+USB-C and Alternate Modes:
+- USB-C Receptacles: 4x USB-C ports (reversible)
+- Alt Mode Support: DisplayPort 1.4, Thunderbolt 3
+- Cable Detection: E-marker identification and validation
+- Orientation Detection: CC pin monitoring
+- VCONN Supply: Cable powering for active cables
+- Billboard Device: Alt mode negotiation fallback
+
+Quality of Service:
+- Isochronous Support: Real-time audio/video streaming
+- Bulk Transfer Optimization: High-throughput data transfers
+- Interrupt Transfer: Low-latency control transfers
+- Bandwidth Allocation: Guaranteed bandwidth for critical devices
+- Latency Management: <125μs interrupt transfer latency
+- Traffic Shaping: Per-device bandwidth limiting
+
+Interrupt Management:
+- MSI-X: Up to 32 interrupt vectors
+- Interrupt Moderation: Configurable coalescing
+- Event Processing: Hardware event ring processing
+- Legacy INTx: Supported for compatibility
+- Wake Interrupts: System wake event generation
+
+BAR Configuration:
+- BAR0: 64-bit Memory, 32KB xHCI register space, non-prefetchable
+- BAR2: 64-bit Memory, 16KB USB-C controller space, non-prefetchable
+- BAR4: 32-bit Memory, 4KB legacy register space, non-prefetchable
+
+USB Security Features:
+- Device Authentication: Cryptographic device validation
+- Secure Boot: USB boot device validation
+- DMA Protection: IOMMU integration for device isolation
+- Endpoint Security: Per-device access control
+- Firmware Protection: Signed firmware updates only
+- Privacy: USB-C identity protection
+
+Compliance and Testing:
+- USB-IF Certification: Full USB 3.2 compliance
+- xHCI Specification: v1.2 compliant
+- USB-C Specification: v2.1 compliant
+- Power Delivery: USB PD 3.0 certified
+- EMI/EMC: FCC Part 15 Class B, CE Mark
+- Safety: UL, CSA, TUV safety certifications
+
+Advanced Features:
+- USB4 Tunneling: Protocol tunneling support
+- Multi-Stream: USB 3.2 multi-stream transfers
+- Link Power Management: LPM L1/L2 support
+- Vendor Extensions: Custom vendor-specific commands
+- Debug Support: USB debug port capability
+- Remote Wake: Network wake-on-USB
+
+Environmental Specifications:
+- Operating Temperature: 0°C to 70°C
+- Storage Temperature: -40°C to 85°C
+- Humidity: 10% to 90% non-condensing
+- ESD Protection: ±15kV Human Body Model
+- EMI Shielding: Integrated RF shielding
+- MTBF: >50,000 hours at 55°C
+
+Port Configuration:
+- USB 3.2 Gen2x2: 2 ports (20 Gbps each)
+- USB 3.2 Gen2: 4 ports (10 Gbps each)
+- USB 3.2 Gen1: 2 ports (5 Gbps each)
+- USB 2.0: 4 dedicated ports (480 Mbps each)
+- Power Output: 5V@3A per port standard, 20V@5A with PD
+- Connector Types: USB-C, USB-A (backward compatibility)
+
+Development and Debug:
+- USB Analyzer Interface: Built-in protocol analyzer
+- Compliance Testing: Automated test pattern generation
+- Signal Quality: Eye diagram measurement capability
+- Debug Registers: Extensive debug and status registers
+- Firmware Updates: In-system programmable firmware
+- Diagnostic LEDs: Port status and activity indicators
+
+Standards Compliance:
+- PCIe Base Specification 3.0
+- xHCI Specification v1.2
+- USB 3.2 Specification
+- USB-C and USB PD Specifications
+- USB4 Specification (forward compatible)
+- RoHS 2.0, REACH compliant

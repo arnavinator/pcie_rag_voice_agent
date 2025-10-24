@@ -1,0 +1,162 @@
+PCIe Endpoint Specification - FPGA Development Card
+===================================================
+
+Vendor Information:
+- Vendor Name: FlexLogic Systems Corporation
+- Vendor ID: 0x10EE
+- Device ID: 0x9038
+- Subsystem Vendor ID: 0x10EE
+- Subsystem ID: 0x000A
+
+Endpoint Details:
+- Endpoint Name: FlexLogic Kintex UltraScale+ Development Platform
+- Device Class: Signal Processing Controller (Class Code: 11h)
+- Subclass: DPIO Module (80h)
+- Programming Interface: Generic (00h)
+- Revision ID: 0x01
+
+PCIe Configuration:
+- Recommended PCIe Version: PCIe 3.0
+- Backward Compatibility: PCIe 2.1, PCIe 2.0
+- Lane Count: x8 (8 lanes)
+- Maximum Lane Width: x16 (user-configurable IP)
+- Alternative Configurations: x4, x2, x1 (reduced bandwidth)
+- Link Speed: 8.0 GT/s (PCIe 3.0), 5.0 GT/s (PCIe 2.x)
+
+LTSSM (Link Training and Status State Machine) States:
+- Mandatory States:
+  * L0 - Active State (Full FPGA operation, all clocks active)
+  * L0s - Quick Standby (Clock gating, <1μs resume)
+  * L1 - Light Sleep (PLL powered down, <100μs resume)
+- Optional States:
+  * L2 - Deep Sleep (Configuration maintained, >1ms resume)
+  * L3 - Power Down (FPGA reconfiguration required)
+- FPGA-Specific: User logic can influence power state transitions
+
+Device Power Management States:
+- D0 - Full Operation (18W typical, varies with user design)
+- D1 - Reduced Clock (12W, user logic at reduced frequency)
+- D2 - Clock Gated (8W, clocks stopped, configuration preserved)
+- D3hot - Standby (4W, PCIe interface active, user logic powered down)
+- D3cold - Power Off (0W, complete FPGA reconfiguration required)
+
+FPGA Hardware Specifications:
+- FPGA Device: Xilinx Kintex UltraScale+ XCKU115
+- Logic Cells: 1,143,000 system logic cells
+- Flip-Flops: 2,607,360 flip-flops
+- LUTs: 663,360 CLB LUTs
+- Block RAM: 75.9 Mb total block RAM
+- UltraRAM: 360 Mb UltraRAM blocks
+- DSP Slices: 5,520 DSP48E2 slices
+- PCIe Hard IP: 1x PCIe Gen3 x16 hard block
+- GTY Transceivers: 64 channels up to 32.75 Gb/s each
+
+Memory Subsystem:
+- DDR4 SODIMM: 1x 288-pin slot, up to 32GB
+- DDR4 Speed: 2400 MHz (PC4-19200)
+- On-board Flash: 1GB QSPI configuration flash
+- EEPROM: 8KB I2C EEPROM for MAC addresses/serial numbers
+- HBM2 Memory: 8GB High Bandwidth Memory (optional variant)
+- Memory Controllers: 4x DDR4 memory controllers in FPGA
+
+Performance Specifications:
+- System Clock: 100 MHz reference (user PLL generates higher frequencies)
+- Maximum User Clock: 600+ MHz (depends on design complexity)
+- PCIe Throughput: Up to 64 Gb/s (x8 Gen3)
+- Memory Bandwidth: 153.6 GB/s (DDR4-2400)
+- DSP Performance: Up to 5,500 GMACs (18x18 multipliers)
+- Logic Utilization: User-dependent (typically 60-80% for complex designs)
+
+Link Training Configuration:
+- PCIe Hard IP: Integrated Xilinx PCIe IP core
+- Link Width Negotiation: Automatic or user-controlled
+- Speed Negotiation: Gen1/Gen2/Gen3 auto-negotiation
+- Equalization: Adaptive receiver equalization
+- Error Recovery: Hardware-based link training and recovery
+- Compliance Testing: Built-in BERT and compliance patterns
+
+Host System Constraints:
+- Minimum PCIe Slot: x8 PCIe 3.0 (x4 supported with bandwidth reduction)
+- Power Requirements: PCIe slot (25W) + 6-pin PCIe aux (75W)
+- Cooling: Active cooling required (fan or heat sink)
+- Development Tools: Vivado Design Suite 2023.1 or later
+- Host Software: PCIe driver and runtime libraries
+- Operating Systems: Linux, Windows 10/11, embedded RTOS support
+
+FPGA Configuration Options:
+- Configuration Methods: JTAG, PCIe, QSPI flash, SD card
+- Partial Reconfiguration: Dynamic function exchange (DFX)
+- Bitstream Security: AES-256 encryption, authentication
+- Boot Options: Flash, SD card, network boot
+- Multi-boot: Multiple bitstream images with fallback
+- Configuration Time: <200ms for full bitstream
+
+I/O and Connectivity:
+- User I/O Pins: 832 configurable I/O pins
+- Voltage Standards: 1.2V, 1.5V, 1.8V, 2.5V, 3.3V
+- LVDS Pairs: 416 differential pairs
+- High-Speed I/O: 64x GTY transceivers
+- Clock Inputs: 4x differential clock inputs
+- GPIO: 32x general-purpose I/O with level translation
+
+Development Features:
+- Debug Interface: JTAG boundary scan, ChipScope integration
+- Signal Integrity: On-die termination, programmable drive strength
+- Timing Analysis: Built-in timing analysis and constraints
+- IP Integration: AXI4 interconnect, Vivado IP Catalog
+- Hardware Debugging: Integrated Logic Analyzer (ILA)
+- Performance Monitoring: System Monitor for voltage/temperature
+
+User Design Constraints:
+- Power Budget: 15W available for user logic (out of 18W total)
+- Thermal Management: Junction temperature <85°C
+- Clock Domains: Multiple independent clock domains supported
+- Resource Sharing: Shared PCIe, memory controllers with user logic
+- Timing Closure: User responsible for meeting timing constraints
+- Verification: Simulation and hardware-in-the-loop testing required
+
+Advanced Features:
+- Virtualization: SR-IOV support with user IP
+- DMA Engines: Scatter-gather DMA IP included
+- Interrupt Generation: MSI-X from user logic
+- PCIe Switching: Multi-function device support
+- Network Acceleration: Ethernet MAC IP cores available
+- Machine Learning: DSP-optimized ML inference acceleration
+
+BAR Configuration (User Programmable):
+- BAR0: 64-bit Memory, 1MB, user register space
+- BAR2: 64-bit Memory, 256MB, DDR4 memory window (optional)
+- BAR4: 64-bit Memory, 64KB, control/status registers
+- Configuration Space: Standard PCIe configuration registers
+
+Quality and Reliability:
+- MTBF: >100,000 hours at 40°C
+- ECC Protection: Configuration memory scrubbing
+- SEU Mitigation: Single-event upset detection and correction
+- Temperature Monitoring: Multiple on-die temperature sensors
+- Voltage Monitoring: Power supply rail monitoring
+- Error Reporting: Advanced Error Reporting (AER) support
+
+Development Ecosystem:
+- Reference Designs: PCIe DMA, DDR4 controller, ethernet designs
+- IP Library: 100+ verified IP cores
+- Simulation Models: SystemVerilog/VHDL behavioral models
+- Board Support Package: Linux device drivers and utilities
+- Documentation: Hardware user guide, constraints file, schematics
+- Community Support: Online forums, application notes
+
+Environmental Specifications:
+- Operating Temperature: 0°C to 70°C (commercial grade)
+- Storage Temperature: -55°C to 125°C
+- Humidity: 10% to 90% non-condensing
+- Altitude: Sea level to 2,000m operational
+- Shock: 30G operational, 100G non-operational
+- Vibration: 5G operational (10-500 Hz)
+
+Compliance and Standards:
+- PCIe Base Specification 3.0
+- Xilinx UltraScale+ Architecture
+- JEDEC DDR4 SDRAM Standard
+- FCC Part 15 Class A (development equipment)
+- CE Mark, RoHS 2.0 compliant
+- ISO 9001 manufacturing quality

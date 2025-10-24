@@ -1,0 +1,151 @@
+PCIe Endpoint Specification - Audio Processing Unit
+===================================================
+
+Vendor Information:
+- Vendor Name: SonicWave Audio Technologies
+- Vendor ID: 0x1102
+- Device ID: 0x0012
+- Subsystem Vendor ID: 0x1102
+- Subsystem ID: 0x1001
+
+Endpoint Details:
+- Endpoint Name: SonicWave X-Fi Titanium HD Professional
+- Device Class: Multimedia Controller (Class Code: 04h)
+- Subclass: Audio Device (01h)
+- Programming Interface: High Definition Audio (00h)
+- Revision ID: 0x04
+
+PCIe Configuration:
+- Recommended PCIe Version: PCIe 2.0
+- Backward Compatibility: PCIe 1.1, PCIe 1.0a
+- Lane Count: x1 (1 lane)
+- Maximum Lane Width: x1
+- Alternative Configurations: None (single lane optimal)
+- Link Speed: 5.0 GT/s (PCIe 2.0), 2.5 GT/s (PCIe 1.x)
+
+LTSSM (Link Training and Status State Machine) States:
+- Mandatory States:
+  * L0 - Active State (Full audio processing capability)
+  * L0s - Quick Standby (Sub-microsecond resume, 20% power savings)
+  * L1 - Light Sleep (<1ms resume, 60% power savings)
+- Supported States:
+  * L2 - Audio Standby (Maintains SRAM, 85% power savings)
+  * L3 - Complete Power Down (Driver must reinitialize DSP)
+- Audio-Specific: Real-time constraints prevent extended L1 states during playback
+
+Device Power Management States:
+- D0 - Full Operation (8.5W peak, all DSP engines active)
+- D1 - Reduced Processing (5.2W, basic stereo output only)
+- D2 - Standby Mode (2.1W, mixer and basic I/O active)
+- D3hot - Audio Sleep (0.8W, maintains configuration)
+- D3cold - Power Off (0W, complete reinitialization required)
+
+Audio Performance Specifications:
+- Sample Rates: 8 kHz to 192 kHz (continuous)
+- Bit Depths: 16-bit, 20-bit, 24-bit, 32-bit (floating point)
+- Dynamic Range: 124 dB (A-weighted)
+- THD+N: <0.0005% (1 kHz, -1 dBFS)
+- Maximum Simultaneous Channels: 64 input, 64 output
+- Latency: <1.5ms (64 samples @ 48 kHz)
+- DSP Processing Power: 10,000 MIPS floating-point
+
+Audio I/O Configuration:
+- Analog Outputs: 8 channels (7.1 surround)
+- Analog Inputs: 2 channels (line/microphone)
+- Digital Outputs: S/PDIF coaxial, S/PDIF optical, AES/EBU
+- Digital Inputs: S/PDIF coaxial, S/PDIF optical
+- MIDI: In/Out/Thru (5-pin DIN connectors)
+- Headphone Output: 600Ω impedance, 150mW power
+
+Advanced Audio Features:
+- Hardware DSP: Dual-core floating-point audio processor
+- Real-time Effects: Reverb, EQ, compression, limiting
+- 3D Audio: EAX 5.0, OpenAL 1.1, DirectSound3D
+- Sample Rate Conversion: ASRC with 144 dB SNR
+- Audio Streaming: ASIO, WDM, DirectSound, WASAPI
+- Multi-client Support: Up to 32 simultaneous applications
+
+Link Training Configuration:
+- Clock Tolerance: ±300 ppm crystal oscillator
+- Jitter Performance: <50 ps RMS (audio critical)
+- Signal Integrity: Enhanced for audio-grade timing
+- Reference Clock: Independent 100 MHz for audio PLL
+- Compliance: Standard PCIe patterns with audio timing validation
+
+Host System Constraints:
+- Minimum PCIe Slot: x1 PCIe 2.0
+- System Memory: 128MB minimum for buffer allocation
+- Driver Requirements: Kernel-mode audio driver with real-time priority
+- CPU Load: <5% (Intel Core i3 or equivalent)
+- OS Support: Windows 10/11, macOS 10.15+, Linux (ALSA)
+- Interrupt Latency: <100μs for glitch-free audio
+
+Real-Time Audio Requirements:
+- Buffer Sizes: 32 to 8192 samples (configurable)
+- Clock Synchronization: Word clock, S/PDIF, internal crystal
+- Timing Accuracy: ±1 sample accuracy across all channels
+- Dropout Protection: 512MB FIFO buffers per channel
+- Priority Handling: Real-time kernel thread support
+
+Professional Audio Features:
+- Time Code Support: SMPTE, MTC, MMC synchronization
+- Mixing Console: 64-channel hardware mixer
+- Routing Matrix: Any input to any output with gain control
+- Metering: Peak, RMS, and spectral analysis
+- Monitoring: Zero-latency hardware monitoring
+- Control Surface: MIDI control change mapping
+
+Memory Architecture:
+- On-board SRAM: 64MB for sample buffering
+- Host Buffer Size: 1MB to 1GB (user configurable)
+- DMA Engines: 8 independent channels
+- Scatter-Gather: Full 64-bit addressing support
+- Memory Protection: Isolated audio buffers
+
+Interrupt Management:
+- MSI Support: Single vector for audio events
+- Legacy INTx: Supported for compatibility
+- Interrupt Coalescing: Disabled (real-time requirements)
+- Priority: High-priority interrupt servicing
+- Latency Monitoring: Built-in interrupt timing analysis
+
+BAR Configuration:
+- BAR0: 32-bit Memory, 64KB register space, non-prefetchable
+- BAR1: 32-bit Memory, 16MB SRAM space, non-prefetchable
+- BAR2: 32-bit I/O, 256 bytes (legacy compatibility)
+- BAR4: 32-bit Memory, 1MB firmware space, non-prefetchable
+
+Quality Assurance:
+- Audio Testing: AP2700 Series compliance
+- EMI/RFI: Enhanced shielding for studio environments
+- Component Selection: Audio-grade capacitors and op-amps
+- PCB Design: Separate analog/digital power domains
+- Clock Distribution: Low-jitter distribution network
+
+Power Supply Requirements:
+- Core Logic: +3.3V ±5% (2.1A)
+- Analog Circuits: +12V ±5% (0.5A), -12V ±5% (0.3A)
+- Digital I/O: +5V ±5% (0.8A)
+- Power Sequencing: Automatic with soft-start
+- Filtering: Multiple regulation stages for clean power
+
+Studio Integration:
+- Rack Mount Option: 1U rackmount breakout box
+- Remote Control: TCP/IP network control protocol
+- Automation: VST/AU plugin host integration
+- Synchronization: House sync, black burst, tri-level
+- Redundancy: Dual-path audio for critical applications
+
+Environmental Specifications:
+- Operating Temperature: +5°C to +40°C (studio conditions)
+- Storage Temperature: -20°C to +70°C
+- Humidity: 30% to 80% non-condensing
+- Vibration: 0.5G operational (studio shock mount recommended)
+- Acoustic Isolation: -60 dB fan noise (fanless design)
+
+Compliance and Certifications:
+- Audio Engineering Society (AES) Standards
+- PCIe Base Specification 2.0
+- FCC Part 15 Class B (studio emissions)
+- CE Mark, RoHS 2.0 compliant
+- THX Certified, Dolby Digital certified

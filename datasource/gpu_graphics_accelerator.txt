@@ -1,0 +1,148 @@
+PCIe Endpoint Specification - GPU Graphics Accelerator
+======================================================
+
+Vendor Information:
+- Vendor Name: VisualForce Graphics Corporation
+- Vendor ID: 0x10DE
+- Device ID: 0x2684
+- Subsystem Vendor ID: 0x3842
+- Subsystem ID: 0x3090
+
+Endpoint Details:
+- Endpoint Name: VisualForce RTX 4080 Gaming GPU
+- Device Class: Display Controller (Class Code: 03h)
+- Subclass: VGA Compatible Controller (00h)
+- Programming Interface: VGA Controller (00h)
+- Revision ID: 0xA1
+
+PCIe Configuration:
+- Recommended PCIe Version: PCIe 4.0
+- Backward Compatibility: PCIe 3.0, PCIe 2.0
+- Lane Count: x16 (16 lanes full)
+- Maximum Lane Width: x16
+- Alternative Configurations: x8 (reduced bandwidth, ~5% performance impact)
+- Link Speed: 16.0 GT/s (PCIe 4.0), 8.0 GT/s (PCIe 3.0)
+
+LTSSM (Link Training and Status State Machine) States:
+- Mandatory States:
+  * L0 - Active State (Full performance, rendering/compute)
+  * L0s - Quick Standby (Microsecond transitions, 10% power reduction)
+  * L1 - Light Sleep (Sub-10ms wake, 40% power reduction)
+- Supported States:
+  * L2 - Deep Sleep (Display off, memory refresh, 80% power reduction)
+  * L3 - Off State (Complete shutdown, requires driver reinitialization)
+- GPU-Specific: Dynamic clock gating during idle periods
+
+Device Power Management States:
+- D0 - Full Performance (220W TGP - Total Graphics Power)
+- D1 - Reduced Performance (150W, lower clocks, basic display)
+- D2 - Low Power (45W, 2D acceleration only)
+- D3hot - Display Sleep (15W, memory powered, quick resume)
+- D3cold - Complete Shutdown (0W, full reinitialization required)
+
+Graphics Performance Specifications:
+- GPU Architecture: Ada Lovelace (5nm TSMC)
+- CUDA Cores: 9,728 streaming multiprocessors
+- RT Cores: 76 (3rd generation ray tracing)
+- Tensor Cores: 304 (4th generation AI acceleration)
+- Base Clock: 2,205 MHz
+- Boost Clock: 2,510 MHz
+- Memory: 16GB GDDR6X at 22.4 Gbps
+- Memory Bus Width: 256-bit
+- Memory Bandwidth: 716.8 GB/s
+- Texture Fill Rate: 321.8 GTexel/s
+- Pixel Fill Rate: 160.6 GPixel/s
+
+Advanced Graphics Features:
+- DirectX 12 Ultimate Support
+- Vulkan 1.3 API compatibility
+- OpenGL 4.6 support
+- Hardware-accelerated ray tracing (RTX)
+- DLSS 3.0 (AI super resolution)
+- AV1 encoding/decoding hardware
+- Multiple display support: Up to 4x 4K@120Hz
+
+Link Training Configuration:
+- Equalization: Full transmitter/receiver optimization
+- Lane Reversal: Automatic detection and correction
+- Polarity Inversion: Hardware compensation
+- Spread Spectrum: ±0.5% down-spread clocking
+- Error Recovery: Advanced link training retry mechanisms
+- Compliance Testing: PCIe 4.0 CTS pattern support
+
+Host System Constraints:
+- Minimum PCIe Slot: x16 PCIe 3.0 (recommended x16 PCIe 4.0)
+- Power Requirements:
+  * PCIe Slot: 75W
+  * External Power: 2x 8-pin PCIe (300W total)
+  * Total System Power: 750W recommended PSU
+- Cooling Requirements: Triple-fan solution minimum
+- Physical Dimensions: 336mm x 137mm x 61mm (3-slot)
+- Weight: 1.57 kg
+
+Memory Subsystem:
+- Video Memory: 16GB GDDR6X
+- Memory Interface: 256-bit bus
+- Memory Clock: 1,313 MHz (21 Gbps effective)
+- L2 Cache: 64MB
+- Bandwidth: 716.8 GB/s peak theoretical
+- Error Correction: ECC support for compute workloads
+
+Display Outputs:
+- DisplayPort 1.4a: 3 ports (8K@60Hz, 4K@120Hz)
+- HDMI 2.1: 1 port (4K@120Hz, 8K@60Hz with DSC)
+- Maximum Simultaneous Displays: 4
+- HDR Support: HDR10, Dolby Vision
+- Color Depth: 12-bit per channel
+
+Compute Capabilities:
+- CUDA Compute Capability: 8.9
+- OpenCL Support: Version 3.0
+- Vulkan Compute: Full support
+- Tensor Performance: 165 TOPS (INT8)
+- Ray Tracing Performance: 83 RT-OPS
+- Video Encoding: 2x AV1, 2x H.265, 2x H.264 engines
+- Video Decoding: AV1, H.265, H.264, VP9 hardware acceleration
+
+Interrupt and Communication:
+- MSI-X: 16 interrupt vectors
+- GPU Direct: Peer-to-peer memory access
+- NVLINK: Not supported (consumer variant)
+- PCIe Atomics: 32-bit and 64-bit operations
+- Resizable BAR: 16GB support for full VRAM mapping
+
+BAR Configuration:
+- BAR0: 32-bit Memory, 16MB register space, non-prefetchable
+- BAR1: 64-bit Memory, 16GB frame buffer, prefetchable
+- BAR3: 64-bit Memory, 32MB RAMIN space, non-prefetchable
+- BAR5: 32-bit I/O, 128 bytes (legacy VGA compatibility)
+- ROM BAR: 512KB video BIOS space
+
+Power Management Features:
+- GPU Boost 4.0: Dynamic clock adjustment
+- Zero RPM Fan Mode: Silent operation under 60°C
+- Multi-GPU Power Balancing: SLI configurations
+- GDDR6X Power Management: Dynamic voltage/frequency scaling
+- Thermal Throttling: Automatic performance scaling
+
+Advanced Features:
+- Hardware Scheduler: Independent graphics and compute queues
+- Multi-Instance GPU: Up to 7 compute instances
+- Virtualization: GPU passthrough support
+- Secure Boot: UEFI GOP driver with secure validation
+- Hardware Security: Content protection (HDCP 2.3)
+
+Environmental and Reliability:
+- Operating Temperature: 0°C to 83°C (thermal throttling)
+- Storage Temperature: -40°C to 70°C
+- Humidity: 20% to 80% non-condensing
+- MTBF: 100,000+ hours
+- Warranty: 3 years manufacturer coverage
+
+Compliance Standards:
+- PCIe Base Specification 4.0
+- WHQL Windows Hardware Certification
+- OpenGL ARB Conformance
+- Vulkan Conformance Test Suite
+- FCC Part 15 Class B, CE Mark
+- RoHS 2.0, REACH compliance

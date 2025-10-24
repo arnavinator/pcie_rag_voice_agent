@@ -1,0 +1,89 @@
+PCIe Endpoint Specification - NVMe SSD Controller
+=================================================
+
+Vendor Information:
+- Vendor Name: TechNova Storage Solutions
+- Vendor ID: 0x1A2B
+- Device ID: 0x3C4D
+- Subsystem Vendor ID: 0x5E6F
+- Subsystem ID: 0x7890
+
+Endpoint Details:
+- Endpoint Name: TechNova NVMe Pro Series Controller
+- Device Class: Mass Storage Controller (Class Code: 01h)
+- Subclass: Non-Volatile Memory Controller (08h)
+- Programming Interface: NVMe (02h)
+- Revision ID: 0x10
+
+PCIe Configuration:
+- Recommended PCIe Version: PCIe 4.0
+- Backward Compatibility: PCIe 3.0, PCIe 2.0
+- Lane Count: x4 (4 lanes)
+- Maximum Lane Width: x4
+- Alternative Configurations: x2, x1 (reduced performance)
+- Link Speed: 16.0 GT/s (PCIe 4.0), 8.0 GT/s (PCIe 3.0)
+
+LTSSM (Link Training and Status State Machine) States:
+- Mandatory States:
+  * L0 - Active State (Full Power, Data Transfer)
+  * L0s - Standby State (Quick resume, <10μs)
+  * L1 - Low Power Standby (<10μs resume)
+- Optional States:
+  * L2 - Deeper Sleep (requires beacon, >10μs resume)
+  * L3 - Off State (requires full reinitialization)
+- Supported Transitions: L0↔L0s, L0↔L1, L1→L2, L2→L3
+
+Device Power Management States:
+- D0 - Fully Operational (Active, 5.2W typical)
+- D1 - Light Sleep (Not implemented)
+- D2 - Deep Sleep (Not implemented)
+- D3hot - Software Power Down (0.8W, maintains PCIe link)
+- D3cold - Hardware Power Down (0W, requires full reinitialization)
+
+Performance Specifications:
+- Target Sequential Read Throughput: 7,000 MB/s
+- Target Sequential Write Throughput: 6,500 MB/s
+- Target Random Read IOPS: 1,000,000 IOPS (4K blocks)
+- Target Random Write IOPS: 900,000 IOPS (4K blocks)
+- Maximum Latency: 50μs (99.9th percentile)
+- Queue Depth Support: Up to 64K I/O queues, 64K entries per queue
+
+Link Training Configuration:
+- Equalization: Receiver and Transmitter EQ supported
+- Clock Data Recovery: Independent refclk architecture
+- Spread Spectrum Clocking: ±0.5% down-spread supported
+- Compliance Pattern Support: All PCIe 4.0 patterns
+- Error Correction: 128b/130b encoding with LDPC
+
+Host System Constraints:
+- Minimum Root Complex Support: PCIe 3.0 x4
+- Required System Memory: 256MB for driver operation
+- Power Requirements: +3.3V ±5%, +12V ±5%
+- Thermal Design Power: 6.5W maximum
+- Operating Temperature: 0°C to 70°C
+- Storage Temperature: -40°C to 85°C
+
+Advanced Features:
+- Multi-Stream Write: 16 independent write streams
+- End-to-End Data Protection: T10 DIF/DIX support
+- Namespace Management: Dynamic namespace creation
+- Security: TCG Opal 2.0, AES-256 encryption
+- Telemetry: SMART health monitoring, predictive failure analysis
+- Power Loss Protection: Capacitor-backed write cache
+- Firmware Updates: In-band and out-of-band update support
+
+Interrupt Support:
+- MSI-X: Up to 32 vectors supported
+- Legacy INTx: Supported for compatibility
+- Interrupt Coalescing: Configurable thresholds and timers
+
+BAR (Base Address Register) Configuration:
+- BAR0: 64-bit Memory Space, 16KB, Non-prefetchable
+- BAR2: 64-bit Memory Space, 4KB, Non-prefetchable (Doorbell)
+- BAR4: Reserved
+- Expansion ROM: 128KB Option ROM space
+
+Compliance Standards:
+- NVMe Specification: v1.4c compliant
+- PCIe Base Specification: v4.0 compliant
+- FCC Part 15 Class B, CE Mark, RoHS compliant

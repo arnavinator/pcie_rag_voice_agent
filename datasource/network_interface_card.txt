@@ -1,0 +1,120 @@
+PCIe Endpoint Specification - High-Performance Network Interface Card
+======================================================================
+
+Vendor Information:
+- Vendor Name: NetSpeed Technologies Inc.
+- Vendor ID: 0x8765
+- Device ID: 0x4321
+- Subsystem Vendor ID: 0xABCD
+- Subsystem ID: 0xEF01
+
+Endpoint Details:
+- Endpoint Name: NetSpeed Gigabit Pro X1000 NIC
+- Device Class: Network Controller (Class Code: 02h)
+- Subclass: Ethernet Controller (00h)
+- Programming Interface: Standard Ethernet (00h)
+- Revision ID: 0x21
+
+PCIe Configuration:
+- Recommended PCIe Version: PCIe 3.0
+- Backward Compatibility: PCIe 2.1, PCIe 2.0, PCIe 1.1
+- Lane Count: x8 (8 lanes)
+- Maximum Lane Width: x16 (for dual-port variants)
+- Alternative Configurations: x4, x2, x1 (single port only)
+- Link Speed: 8.0 GT/s (PCIe 3.0), 5.0 GT/s (PCIe 2.x)
+
+LTSSM (Link Training and Status State Machine) States:
+- Mandatory States:
+  * L0 - Active State (Full operational power)
+  * L0s - Standby State (Quick wake <2μs, 15% power savings)
+  * L1 - Light Sleep State (<10μs wake, 65% power savings)
+- Recommended States:
+  * L2 - Deep Sleep State (>100μs wake, 90% power savings)
+- Optional States:
+  * L3 - Off State (Full reinitialization required)
+- Advanced Link Management: ASPM (Active State Power Management) L0s/L1
+
+Device Power Management States:
+- D0 - Fully Operational (12.5W typical load)
+- D1 - Reduced Performance (8.0W, 100Mbps mode only)
+- D2 - Further Reduced (4.5W, Wake-on-LAN only)
+- D3hot - Network Standby (2.1W, maintains link state)
+- D3cold - Complete Power Down (0W, requires full boot)
+
+Network Performance Specifications:
+- Maximum Throughput: 10 Gigabit Ethernet (10GBASE-T)
+- Supported Standards: 10GBASE-T, 1000BASE-T, 100BASE-TX
+- Jumbo Frame Support: Up to 9,216 bytes
+- VLAN Support: IEEE 802.1Q/802.1ad (4096 VLANs)
+- Target Latency: <1μs wire-to-host
+- Packet Processing Rate: 14.88 Mpps (64-byte packets)
+
+Advanced Networking Features:
+- RSS (Receive Side Scaling): 128 queues
+- TSO (TCP Segmentation Offload): IPv4/IPv6
+- Checksum Offloading: TCP, UDP, IP
+- RDMA Support: RoCE v2, iWARP
+- SR-IOV: 64 Virtual Functions
+- VXLAN/NVGRE Offloading: Hardware accelerated
+
+Link Training Configuration:
+- Auto-negotiation: IEEE 802.3an compliant
+- Cable Length Support: Up to 100m CAT6A
+- Signal Integrity: Advanced DSP-based equalization
+- Error Detection: Reed-Solomon FEC, LDPC
+- Compliance Testing: All PCIe CEM patterns supported
+- Link Width Negotiation: Dynamic width adjustment
+
+Host System Constraints:
+- Minimum PCIe Slot: x8 Gen3 (x4 Gen3 for reduced performance)
+- System Memory Requirements: 1GB for optimal buffer allocation
+- Power Supply: PCIe slot power (25W) + optional 6-pin PCIe (75W)
+- Driver Support: Linux, Windows, VMware, FreeBSD
+- Virtualization: VMDq, SR-IOV capable
+- Form Factor: Full-height, full-length PCIe card
+
+LTSSM Advanced Features:
+- L0s Entry/Exit: <1μs transitions
+- L1 Entry/Exit: Configurable timer (1-64μs)
+- ASPM Policy: OS and BIOS configurable
+- Clock Power Management: Reference clock gating
+- Compliance Pattern Generation: Built-in BERT support
+
+Interrupt Management:
+- MSI-X: Up to 256 interrupt vectors
+- Interrupt Moderation: Adaptive and static modes
+- Queue-to-Vector Mapping: Flexible assignment
+- Legacy INTx: Supported for compatibility
+
+Memory Mapping:
+- BAR0: 32-bit Memory, 128KB register space
+- BAR1: 64-bit Memory, 16MB buffer space, prefetchable
+- BAR3: 32-bit Memory, 64KB NVRAM space
+- BAR4: I/O Space, 256 bytes (legacy support)
+- Expansion ROM: 1MB flash space
+
+Quality of Service:
+- Traffic Classes: 8 hardware queues
+- IEEE 802.1p Priority: Full 8-level support
+- Flow Control: IEEE 802.3x PAUSE frames
+- Rate Limiting: Per-queue bandwidth control
+- Buffer Management: 2MB on-chip packet buffer
+
+Security Features:
+- MACsec: IEEE 802.1AE encryption
+- IPsec Offload: AES-128/256, 3DES
+- Secure Boot: Signed firmware validation
+- TPM Integration: Hardware security module support
+
+Environmental Specifications:
+- Operating Temperature: 0°C to 55°C
+- Storage Temperature: -20°C to 70°C
+- Humidity: 10% to 90% non-condensing
+- Altitude: Up to 3,000m operational
+- MTBF: >50,000 hours at 40°C
+
+Compliance and Certifications:
+- IEEE 802.3 Ethernet Standards
+- PCIe CEM 3.0 Specification
+- FCC Part 15, CE, VCCI Class B
+- Energy Star, RoHS 2.0 compliant
